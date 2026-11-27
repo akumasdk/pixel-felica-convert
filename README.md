@@ -58,5 +58,10 @@ pixel-felica-convert/
 ## Notes
 
 - **Permanent SKU change:** Writing the patched SKU to `/dev/block/by-name/devinfo` persists across reboots, factory resets, and official OTA updates.
+- **Required FeliCa Companion Apps:** After setup and Play Store sync, these 4 packages should install automatically on a Japanese SKU. If any are missing (e.g., on non-JP Google accounts), get them from **APKMirror**:
+  - **Osaifu-Keitai** (`com.felicanetworks.mfm.main`)
+  - **Mobile FeliCa Client** (`com.felicanetworks.mfc`)
+  - **Osaifu-Keitai Setting Application** (`com.felicanetworks.mfs`)
+  - **Google Play services for payments** (`com.google.android.gms.pay.sidecar`)
 - **Camera shutter sound:** Japanese Pixel SKUs enforce the camera shutter sound at the system level.
 - **Verified on:** Pixel 9 Pro Fold (`comet`, Android 17 `CP4A.261105.040.A1`, `GGH2X` → `GC15S`, relocked to stock).

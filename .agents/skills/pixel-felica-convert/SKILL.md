@@ -103,3 +103,15 @@ Follow these phases sequentially. Persist state to `./workspace/state.json` afte
 4. **User Confirmation 3 (Part B):** Instruct the user:
    > *"Press **Volume Down** on your Pixel to select 'Lock the bootloader', then press **Power** to confirm."*
 5. Wait for reboot and report completion (noting that FeliCa/Suica/Pasmo is now active and camera shutter sound is enforced by the Japanese SKU).
+6. **Post-Conversion FeliCa Companion Apps Verification:**
+   Once Android finishes initial setup and Play Store sync, the following 4 packages should install/update automatically on the Japanese SKU:
+   - **Osaifu-Keitai** (`com.felicanetworks.mfm.main`)
+   - **Mobile FeliCa Client** (`com.felicanetworks.mfc`)
+   - **Osaifu-Keitai Setting Application** (`com.felicanetworks.mfs`)
+   - **Google Play services for payments** (`com.google.android.gms.pay.sidecar`)
+
+   If ADB is available, verify installed packages:
+   ```bash
+   adb shell pm list packages | grep -E "felicanetworks|pay\.sidecar"
+   ```
+   If any of these 4 apps are **not** automatically installed/added, inform the user and **suggest getting them from APKMirror** (`https://www.apkmirror.com/`) by package ID (`com.felicanetworks.mfm.main`, `com.felicanetworks.mfc`, `com.felicanetworks.mfs`, `com.google.android.gms.pay.sidecar`)—or install the user-supplied APKs via `adb install` if requested.
