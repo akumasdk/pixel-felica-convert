@@ -1,0 +1,15 @@
+# Runtime artifacts, firmware images, device backups, and state
+workspace/*
+!workspace/.gitkeep
+
+# Binary artifacts & backups anywhere in tree
+*.img
+*.zip
+*.bin
+*.ko
+state.json
+
+# OS / Python noise
+.DS_Store
+__pycache__/
+*.py[cod]
